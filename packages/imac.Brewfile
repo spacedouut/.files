@@ -1,0 +1,15 @@
+# Ashers-iMac (Intel macOS)
+brew "ffmpeg"
+brew "gh"
+brew "glslang"
+brew "gnupg"
+brew "llvm"
+brew "pinentry-mac"
+brew "starship"
+brew "uv"
+
+cask "arduino-ide"
+cask "claude-code"
+cask "codex"
+cask "google-chrome"
+cask "remoteviewer"

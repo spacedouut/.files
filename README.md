@@ -1,2 +1,36 @@
 # .files
-dots, dotfiles, everything known as a "config" i can afford to share publicly
+
+Personal configuration and package inventories for three machines.
+
+| Machine | System | Inventory |
+| --- | --- | --- |
+| Ashers-iMac | Intel macOS | [Homebrew](packages/imac.Brewfile) |
+| Virtual Mac Pro | Intel macOS | [Homebrew](packages/virtual-mac.Brewfile) |
+| Observatory | Ubuntu VM | [APT](packages/observatory.apt.txt) |
+
+## Layout
+
+- [`.agents/`](.agents/) holds shared agent instructions and the two custom skills found on Observatory.
+- [`packages/`](packages/) holds per-machine Homebrew and APT inventories.
+- [`profiles/cachyos/`](profiles/cachyos/) keeps the old CachyOS dotfiles as reference material.
+- [`profiles/imac/AGENTS.md`](profiles/imac/AGENTS.md) preserves the iMac's previous local agent preferences.
+
+## Use
+
+Link the shared agent directory only after comparing it with any existing `~/.agents` directory:
+
+```sh
+ln -s /path/to/.files/.agents "$HOME/.agents"
+```
+
+Observatory already has a separate `~/.agents` Git checkout with local changes and custom skills. Back it up and merge those changes before switching it to this copy. The Virtual Mac currently has no `~/.agents` directory. The iMac has local preferences and a Rex-generated skill stub; the preferences are kept under `profiles/imac/`, and the generated stub is omitted.
+
+Install a Homebrew inventory with `brew bundle --file=packages/imac.Brewfile` or `brew bundle --file=packages/virtual-mac.Brewfile`. Install the Observatory APT list with:
+
+```sh
+grep -Ev '^[[:space:]]*(#|$)' packages/observatory.apt.txt | xargs -r sudo apt-get install
+```
+
+These are snapshots, not full machine images. The APT list omits OS baseline packages and does not include repository configuration. Review the lists before installing.
+
+The CachyOS profile is not an active default or an installer. Review its README and each file before using it. Its `codex --yolo` alias enables unrestricted Codex execution.

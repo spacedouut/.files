@@ -22,9 +22,9 @@ Compare and back up any existing `~/.agents` directory before using the shared c
 ```sh
 if [ -e "$HOME/.agents" ] || [ -L "$HOME/.agents" ]; then
   echo "$HOME/.agents exists; back it up and move it aside first." >&2
-  exit 1
+else
+  ln -s "$PWD/.agents" "$HOME/.agents"
 fi
-ln -s "$PWD/.agents" "$HOME/.agents"
 ```
 
 Observatory already has a separate `~/.agents` Git checkout with local changes and custom skills. Back it up and merge those changes before switching it to this copy. The Virtual Mac currently has no `~/.agents` directory. The iMac has local preferences and a Rex-generated skill stub; the preferences are kept under `profiles/imac/`, and the generated stub is omitted.

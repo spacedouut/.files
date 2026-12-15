@@ -8,7 +8,10 @@ if command -v gpgconf >/dev/null 2>&1; then
   if [[ "${USE_GPG_SSH_AGENT:-0}" == 1 ]]; then
     gpg_ssh_socket="$(gpgconf --list-dirs agent-ssh-socket 2>/dev/null)"
     if [[ -S "$gpg_ssh_socket" ]] && command -v ssh-add >/dev/null 2>&1; then
-      if SSH_AUTH_SOCK="$gpg_ssh_socket" ssh-add -l >/dev/null 2>&1; then
+      # ssh-add exits 1 when the agent is reachable but has no identities.
+      agent_status=0
+      SSH_AUTH_SOCK="$gpg_ssh_socket" ssh-add -l >/dev/null 2>&1 || agent_status=$?
+      if (( agent_status <= 1 )); then
         unset SSH_AGENT_PID
         export SSH_AUTH_SOCK="$gpg_ssh_socket"
       fi

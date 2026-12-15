@@ -17,10 +17,14 @@ Personal configuration and package inventories for three machines.
 
 ## Use
 
-Link the shared agent directory only after comparing it with any existing `~/.agents` directory:
+Compare and back up any existing `~/.agents` directory before using the shared copy. After merging its contents, move the existing path aside. Run this from the repository root:
 
 ```sh
-ln -s /path/to/.files/.agents "$HOME/.agents"
+if [ -e "$HOME/.agents" ] || [ -L "$HOME/.agents" ]; then
+  printf '%s\\n' "$HOME/.agents exists; back it up and move it aside first." >&2
+  exit 1
+fi
+ln -s "$PWD/.agents" "$HOME/.agents"
 ```
 
 Observatory already has a separate `~/.agents` Git checkout with local changes and custom skills. Back it up and merge those changes before switching it to this copy. The Virtual Mac currently has no `~/.agents` directory. The iMac has local preferences and a Rex-generated skill stub; the preferences are kept under `profiles/imac/`, and the generated stub is omitted.
@@ -28,7 +32,7 @@ Observatory already has a separate `~/.agents` Git checkout with local changes a
 Install a Homebrew inventory with `brew bundle --file=packages/imac.Brewfile` or `brew bundle --file=packages/virtual-mac.Brewfile`. Install the Observatory APT list with:
 
 ```sh
-grep -Ev '^[[:space:]]*(#|$)' packages/observatory.apt.txt | xargs -r sudo apt-get install
+grep -Ev '^[[:space:]]*(#|$)' packages/observatory.apt.txt | xargs -r -o sudo apt-get install
 ```
 
 These are snapshots, not full machine images. The APT list omits OS baseline packages and does not include repository configuration. Review the lists before installing.

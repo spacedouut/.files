@@ -21,7 +21,7 @@ Compare and back up any existing `~/.agents` directory before using the shared c
 
 ```sh
 if [ -e "$HOME/.agents" ] || [ -L "$HOME/.agents" ]; then
-  printf '%s\\n' "$HOME/.agents exists; back it up and move it aside first." >&2
+  echo "$HOME/.agents exists; back it up and move it aside first." >&2
   exit 1
 fi
 ln -s "$PWD/.agents" "$HOME/.agents"
